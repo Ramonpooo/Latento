@@ -212,6 +212,9 @@ h3 { font-size: 1.2rem; margin: 1.2em 0 0.4em; }
 
 .boton {
   display: inline-block;
+  font: inherit;
+  border: 2px solid transparent;
+  cursor: pointer;
   background: var(--acento);
   color: #fff;
   text-decoration: none;
@@ -224,7 +227,7 @@ h3 { font-size: 1.2rem; margin: 1.2em 0 0.4em; }
 .boton-secundario {
   background: transparent;
   color: var(--acento);
-  border: 2px solid var(--acento);
+  border-color: var(--acento);
 }
 .boton-secundario:hover { background: var(--acento-claro); color: var(--acento); }
 
@@ -252,4 +255,109 @@ h3 { font-size: 1.2rem; margin: 1.2em 0 0.4em; }
   h1 { font-size: 2rem; }
   h2 { font-size: 1.45rem; }
   .nav .marca { width: 100%; }
+}
+
+/* =========================================================
+   Cuestionarios
+   ========================================================= */
+.migas { margin: 0 0 0.5em; font-size: 0.95em; }
+.migas a { text-decoration: none; }
+
+.instruccion { font-size: 1.08em; }
+
+.pregunta {
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  padding: 1.2em 1.3em 1.3em;
+  margin: 0 0 1em;
+  transition: border-color 0.2s;
+}
+.pregunta legend {
+  float: left;               /* evita que la leyenda se monte en el borde */
+  width: 100%;
+  padding: 0;
+  margin-bottom: 0.9em;
+  font-family: var(--titulos);
+  font-size: 1.1em;
+}
+.pregunta legend + * { clear: both; }
+.pregunta .num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.8em;
+  height: 1.8em;
+  margin-right: 0.4em;
+  border-radius: 50%;
+  background: var(--adultos-claro);
+  color: var(--adultos);
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.85em;
+}
+.pregunta.sin-respuesta { border: 2px solid var(--padres); box-shadow: 0 0 0 4px var(--padres-claro); }
+
+.opciones {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5em;
+}
+.opciones input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.opciones label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 3em;
+  padding: 0.4em 0.5em;
+  border: 2px solid var(--borde);
+  border-radius: 10px;
+  font-size: 0.92em;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.opciones label:hover { border-color: var(--adultos); }
+.opciones input:checked + label {
+  background: var(--adultos);
+  border-color: var(--adultos);
+  color: #fff;
+}
+.opciones input:focus-visible + label { outline: 3px solid var(--adultos); outline-offset: 2px; }
+
+.faltan { color: var(--padres); font-weight: 600; min-height: 1.5em; }
+
+.resultado:focus { outline: none; }
+.resultado-caja {
+  border-radius: var(--radio);
+  padding: 1.2em 1.4em;
+  border-left: 6px solid var(--c, var(--acento));
+  background: var(--c-claro, var(--acento-claro));
+}
+.resultado-caja > :first-child { margin-top: 0; }
+.resultado-caja > :last-child { margin-bottom: 0; }
+.resultado-alto { --c: var(--padres); --c-claro: var(--padres-claro); }
+.resultado-bajo { --c: var(--acento); --c-claro: var(--acento-claro); }
+
+.resultado-lista li { margin-bottom: 0.8em; }
+.resultado-lista .respuesta { font-weight: 700; color: var(--texto-suave); }
+.resultado-lista .cuenta .respuesta { color: var(--padres); }
+
+@media (max-width: 600px) {
+  .opciones { grid-template-columns: 1fr; }
+  .opciones label { justify-content: flex-start; min-height: 2.6em; padding-left: 1em; }
+}
+
+/* ---------- Impresión: solo el resultado ---------- */
+@media print {
+  .nav, .pie, form, .portada, .aviso, .boton, section:not(.resultado) { display: none !important; }
+  body { background: #fff; color: #000; }
+  main { padding: 0; }
+  .resultado::before { content: "Latento – Cuestionario ASRS v1.1 (Parte A). Resultado orientativo, no es un diagnóstico."; display: block; font-weight: 700; margin-bottom: 1em; }
 }

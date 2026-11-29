@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latento – Cuestionario ASRS para adultos</title>
+  <meta name="description" content="Versión interactiva de la Parte A de la escala ASRS v1.1 (OMS): seis preguntas orientativas sobre la atención en adultos. No es un diagnóstico.">
+  <meta property="og:title" content="Latento – Cuestionario ASRS para adultos">
+  <meta property="og:description" content="Seis preguntas orientativas sobre la atención en adultos, basadas en la escala ASRS v1.1 de la OMS.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="marca">Latento</a>
+      <a href="index.html">Inicio</a>
+      <a href="adultos.html" aria-current="page">Adultos</a>
+      <a href="padres.html">Padres</a>
+      <a href="ninos.html">Niños</a>
+      <a href="fundamentos.html">Fundamentos</a>
+      <a href="proyecto.html">El proyecto</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <section class="portada">
+      <p class="migas"><a href="adultos.html">← Para adultos</a></p>
+      <h1>Cuestionario de atención para adultos</h1>
+      <p class="entrada">Seis preguntas basadas en la <strong>escala ASRS v1.1</strong> de la Organización Mundial de la Salud. Te tomará un par de minutos.</p>
+    </section>
+
+    <section>
+      <div class="aviso">
+        <p><strong>Antes de empezar:</strong> este cuestionario es una herramienta de orientación, no un diagnóstico. Solo un profesional de la salud puede evaluar si una persona tiene TDAH, después de una entrevista y una evaluación completas.</p>
+        <p>Tus respuestas no se guardan ni se envían a ningún lado: todo ocurre en tu navegador.</p>
+      </div>
+    </section>
+
+    <section>
+      <form id="asrs" class="cuestionario" novalidate>
+        <p class="instruccion">Marque la casilla que mejor describe la manera en que se ha sentido y comportado <strong>en los últimos 6 meses</strong>.</p>
+        <p class="nota">Las preguntas usan el texto exacto de la versión validada en español, por eso están redactadas de “usted”.</p>
+
+        <!-- Las preguntas se generan desde assets/asrs.js -->
+        <div id="preguntas"></div>
+
+        <p id="faltan" class="faltan" role="status" aria-live="polite"></p>
+        <button type="submit" class="boton">Ver mi resultado</button>
+        <button type="reset" class="boton boton-secundario">Borrar respuestas</button>
+      </form>
+    </section>
+
+    <section id="resultado" class="resultado" hidden tabindex="-1">
+      <h2>Tu resultado</h2>
+      <div id="resultado-mensaje"></div>
+
+      <h3>Tus respuestas</h3>
+      <p class="nota">Las respuestas marcadas con ● son las que, según la escala, coinciden con el patrón que se observa con frecuencia en adultos con TDAH.</p>
+      <ol id="resultado-lista" class="resultado-lista"></ol>
+
+      <h3>¿Y ahora qué?</h3>
+      <ul>
+        <li>Si te reconoces en estas dificultades, <strong>habla con un profesional</strong> (psicólogo, psiquiatra o médico). Puedes llevarle estas respuestas impresas.</li>
+        <li>Lee los <a href="fundamentos.html">fundamentos</a> para entender qué es el TDAH y qué no lo es.</li>
+        <li>Recuerda que muchas dificultades de atención tienen otras causas: estrés, ansiedad, falta de sueño, cambios de vida… Por eso la evaluación profesional es importante.</li>
+      </ul>
+      <p>
+        <button type="button" class="boton" onclick="window.print()">Imprimir o guardar en PDF</button>
+        <a class="boton boton-secundario" href="#asrs">Volver a las preguntas</a>
+      </p>
+    </section>
+
+    <section>
+      <h2>Sobre este cuestionario</h2>
+      <p>La <strong>Adult ADHD Self-Report Scale (ASRS v1.1)</strong> fue desarrollada por la Organización Mundial de la Salud junto con un grupo de investigadores en TDAH. Su <strong>Parte A</strong> (las seis preguntas de esta página) es la que mejor predice los síntomas compatibles con el TDAH y se recomienda como cribado inicial.</p>
+      <p>Se considera que el resultado <em>amerita una evaluación más profunda</em> cuando al menos 4 de las 6 respuestas caen en la zona marcada.</p>
+      <p>El texto en español es el de la <strong>validación española</strong> de Ramos-Quiroga y colaboradores (2009), realizada con 90 adultos con TDAH y 90 sin él. Ese estudio propone además una puntuación alternativa (sumar las respuestas, de 0 a 4 cada una, con un punto de corte de 12), que en un contexto clínico mostró una sensibilidad del 96,7&nbsp;% y una especificidad del 91,1&nbsp;%.</p>
+      <p class="nota">Referencias:</p>
+      <ul class="nota">
+        <li>Kessler, R. C. et al. (2005). The World Health Organization Adult ADHD Self-Report Scale (ASRS): a short screening scale for use in the general population. <em>Psychological Medicine</em>, 35(2), 245–256. <a href="https://doi.org/10.1017/S0033291704002892" target="_blank" rel="noopener">doi:10.1017/S0033291704002892</a></li>
+        <li>Ramos-Quiroga, J. A. et al. (2009). Validación al español de la escala de cribado del trastorno por déficit de atención/hiperactividad en adultos (ASRS v. 1.1): una nueva estrategia de puntuación. <em>Revista de Neurología</em>, 48(9). <a href="https://doi.org/10.33588/rn.4809.2008677" target="_blank" rel="noopener">doi:10.33588/rn.4809.2008677</a> · <a href="https://ddd.uab.cat/record/306375" target="_blank" rel="noopener">texto completo</a></li>
+        <li><a href="https://www.hcp.med.harvard.edu/ncs/asrs.php" target="_blank" rel="noopener">Página oficial de la escala ASRS (Harvard Medical School)</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="pie-inner">
+      <p>Latento · Programa de Refuerzo Cognitivo, Creativo y Emocional<br>
+        <small>La información de este sitio es orientativa y no sustituye una evaluación profesional.</small></p>
+      <ul>
+        <li><a href="proyecto.html#contacto">Contacto</a></li>
+        <li><a href="https://ramonpooo.github.io/pagina-personal-ramon/">Página de Ramón Poo</a></li>
+        <li><a href="https://www.instagram.com/explainduck/" target="_blank" rel="noopener">Explain Duck en Instagram</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="assets/asrs.js"></script>
+</body>
+</html>
