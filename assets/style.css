@@ -55,7 +55,7 @@
   }
 }
 
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 
 body {
@@ -360,4 +360,178 @@ h3 { font-size: 1.2rem; margin: 1.2em 0 0.4em; }
   body { background: #fff; color: #000; }
   main { padding: 0; }
   .resultado::before { content: "Latento – Cuestionario ASRS v1.1 (Parte A). Resultado orientativo, no es un diagnóstico."; display: block; font-weight: 700; margin-bottom: 1em; }
+}
+
+/* =========================================================
+   Línea del tiempo (historia.html)
+   ========================================================= */
+:root {
+  --era-1: var(--padres);   --era-1-claro: var(--padres-claro);
+  --era-2: var(--ninos);    --era-2-claro: var(--ninos-claro);
+  --era-3: var(--adultos);  --era-3-claro: var(--adultos-claro);
+}
+.era-1 { --c: var(--era-1); --c-claro: var(--era-1-claro); }
+.era-2 { --c: var(--era-2); --c-claro: var(--era-2-claro); }
+.era-3 { --c: var(--era-3); --c-claro: var(--era-3-claro); }
+
+/* ---------- Friso proporcional ---------- */
+.friso-marco {
+  overflow-x: auto;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 0 3.5em;
+}
+.friso {
+  position: relative;
+  min-width: 760px;
+  height: 300px;
+}
+.friso-eje {
+  position: absolute;
+  left: 0; right: 0;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  background: var(--borde);
+  border-radius: 2px;
+}
+.friso-era {
+  position: absolute;
+  top: -3px;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--c);
+  opacity: 0.35;
+}
+.hito {
+  position: absolute;
+  width: 96px;
+  margin-left: -48px;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  color: var(--texto);
+  text-decoration: none;
+}
+.hito b { display: block; font-size: 0.95rem; color: var(--c); }
+.hito::before {                        /* punto sobre el eje */
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 14px; height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: var(--c);
+  border: 3px solid var(--superficie);
+  box-shadow: 0 0 0 1px var(--c);
+}
+.hito::after {                         /* tallo */
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 1px;
+  background: var(--c);
+  opacity: 0.5;
+}
+.hito:hover { color: var(--c); }
+.hito:hover::before { transform: scale(1.25); }
+
+.hito.arriba1, .hito.arriba2 { bottom: 50%; }
+.hito.arriba1 { padding-bottom: 30px; }
+.hito.arriba2 { padding-bottom: 82px; }
+.hito.arriba1::before, .hito.arriba2::before { bottom: -7px; }
+.hito.arriba1::after { bottom: 7px; height: 20px; }
+.hito.arriba2::after { bottom: 7px; height: 72px; }
+
+.hito.abajo1, .hito.abajo2 { top: 50%; }
+.hito.abajo1 { padding-top: 30px; }
+.hito.abajo2 { padding-top: 82px; }
+.hito.abajo1::before, .hito.abajo2::before { top: -7px; }
+.hito.abajo1::after { top: 7px; height: 20px; }
+.hito.abajo2::after { top: 7px; height: 72px; }
+
+.friso-pista { display: none; text-align: right; margin-top: 0.3em; }
+
+.leyenda-eras {
+  list-style: none;
+  padding: 0;
+  margin: 1em 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 1.5em;
+  font-size: 0.92em;
+  color: var(--texto-suave);
+}
+.leyenda-eras li { margin: 0; }
+.muestra {
+  display: inline-block;
+  width: 1.6em; height: 0.6em;
+  margin-right: 0.5em;
+  border-radius: 3px;
+  background: var(--c);
+  opacity: 0.6;
+  vertical-align: middle;
+}
+
+/* ---------- Línea vertical detallada ---------- */
+.era-titulo { color: var(--c); margin-top: 1.6em; }
+.era-titulo small { font-family: var(--sans); font-size: 0.6em; color: var(--texto-suave); margin-left: 0.4em; }
+
+.linea {
+  list-style: none;
+  margin: 0 0 1em;
+  padding: 0 0 0 2em;
+  border-left: 3px solid var(--c-claro);
+}
+.linea > li {
+  position: relative;
+  margin: 0 0 1.4em;
+  padding: 1.1em 1.3em;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  scroll-margin-top: 1em;
+}
+.linea > li::before {
+  content: "";
+  position: absolute;
+  left: calc(-2em - 10px);
+  top: 1.4em;
+  width: 17px; height: 17px;
+  border-radius: 50%;
+  background: var(--c);
+  border: 3px solid var(--fondo);
+}
+.linea > li:target { border-color: var(--c); box-shadow: 0 0 0 3px var(--c-claro); }
+.linea h3 { margin: 0.3em 0 0.5em; }
+.anio {
+  display: inline-block;
+  font-weight: 800;
+  font-size: 0.9em;
+  color: var(--c);
+  background: var(--c-claro);
+  border-radius: 999px;
+  padding: 0.1em 0.8em;
+}
+.por-que {
+  border-left: 3px solid var(--c);
+  padding-left: 0.9em;
+  color: var(--texto);
+}
+.fuente { font-size: 0.88em; color: var(--texto-suave); margin-bottom: 0; }
+
+/* ---------- Lo que sabemos / creemos / no sabemos ---------- */
+.saber-si     { border-top: 5px solid var(--acento); }
+.saber-quizas { border-top: 5px solid var(--padres); }
+.saber-no     { border-top: 5px solid var(--ninos); }
+
+.referencias li { margin-bottom: 0.8em; font-size: 0.95em; }
+.referencias li:target { background: var(--acento-claro); border-radius: 6px; }
+
+@media (max-width: 700px) {
+  .friso-marco { padding: 0 3em; }
+  .friso-pista { display: block; }
+  .linea { padding-left: 1.4em; }
+  .linea > li::before { left: calc(-1.4em - 10px); }
 }
