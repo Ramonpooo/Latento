@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Atención alternante">
+  <rect width="120" height="120" rx="30" fill="#e8eff9"/>
+  <circle cx="32" cy="60" r="11" fill="#3d6fb6"/>
+  <circle cx="88" cy="60" r="11" fill="none" stroke="#3d6fb6" stroke-width="5"/>
+  <g fill="none" stroke="#2a4f86" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M38 42 C50 26 70 26 82 42"/><polyline points="72,40 82,42 84,32"/>
+    <path d="M82 78 C70 94 50 94 38 78"/><polyline points="48,80 38,78 36,88"/>
+  </g>
+</svg>
