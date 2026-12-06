@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200" role="img" aria-label="Ondas de Laterespiración">
+  <!-- Ondas de Laterespiración: anillos concéntricos que respiran (10 s por respiración). -->
+  <style>
+    .a { fill: #3d6fb6; stroke: #3d6fb6; }
+  </style>
+  <g>
+    <circle class="a" r="75" fill-opacity="0.06" stroke-width="1.1" stroke-opacity="0.25"><animate attributeName="r" values="62;88;62" dur="10s" begin="0.7s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/></circle>
+    <circle class="a" r="62" fill-opacity="0.08" stroke-width="1.4" stroke-opacity="0.35"><animate attributeName="r" values="50;74;50" dur="10s" begin="0.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/></circle>
+    <circle class="a" r="49" fill-opacity="0.10" stroke-width="1.7" stroke-opacity="0.45"><animate attributeName="r" values="38;60;38" dur="10s" begin="0.3s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/></circle>
+    <circle class="a" r="36" fill-opacity="0.12" stroke-width="2" stroke-opacity="0.55"><animate attributeName="r" values="26;46;26" dur="10s" begin="0.1s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/></circle>
+    <circle r="12" fill="#3d6fb6" fill-opacity="0.85"><animate attributeName="r" values="10;16;10" dur="10s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/></circle>
+  </g>
+</svg>

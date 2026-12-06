@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" role="img" aria-label="Línea del tiempo del TDAH, de 1775 a 2022">
+  <!-- Miniatura de la línea del tiempo de historia.html (mismas proporciones y colores de época). -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+    <line x1="20" y1="62" x2="300" y2="62" stroke="#cfc7ba" stroke-width="3" stroke-linecap="round"/>
+    <rect x="20" y="57" width="144" height="10" rx="5" fill="#b8643a" opacity="0.85"/>
+    <rect x="196" y="57" width="45" height="10" rx="5" fill="#7a5bb5" opacity="0.85"/>
+    <rect x="252" y="57" width="48" height="10" rx="5" fill="#3d6fb6" opacity="0.85"/>
+    <g fill="#b8643a"><circle cx="20" cy="62" r="7"/><circle cx="46" cy="62" r="6"/><circle cx="99" cy="62" r="6"/><circle cx="164" cy="62" r="7"/></g>
+    <g fill="#7a5bb5"><circle cx="198" cy="62" r="6"/><circle cx="204" cy="62" r="6"/><circle cx="218" cy="62" r="6"/><circle cx="239" cy="62" r="6"/></g>
+    <g fill="#3d6fb6"><circle cx="252" cy="62" r="6"/><circle cx="260" cy="62" r="6"/><circle cx="268" cy="62" r="6"/><circle cx="290" cy="62" r="6"/><circle cx="300" cy="62" r="7"/></g>
+    <text x="24" y="38" fill="#b8643a">1775</text>
+    <text x="164" y="94" fill="#b8643a">1902</text>
+    <text x="221" y="38" fill="#7a5bb5">1937</text>
+    <text x="252" y="94" fill="#3d6fb6">1980</text>
+    <text x="296" y="38" fill="#3d6fb6">2022</text>
+  </g>
+</svg>

@@ -555,3 +555,96 @@ h3 { font-size: 1.2rem; margin: 1.2em 0 0.4em; }
 .capacidad p { margin: 0 0 0.7em; }
 .capacidad .ejemplo { font-size: 0.9em; color: var(--texto-suave); font-style: italic; margin-bottom: 0; }
 .icono-atencion { width: 110px; height: 110px; display: block; margin: 0 auto; }
+
+/* =========================================================
+   Lo que ya funciona: destacados (inicio y fundamentos)
+   ========================================================= */
+.nav .nav-app {
+  opacity: 1;
+  color: #fff;
+  background: var(--acento);
+  border-radius: 999px;
+  padding: 0.3em 1em;
+}
+.nav .nav-app:hover { color: #fff; background: var(--acento-hover); }
+@media (prefers-color-scheme: dark) {
+  .nav .nav-app, .nav .nav-app:hover,
+  .boton:not(.boton-secundario), .boton:not(.boton-secundario):hover { color: var(--fondo); }
+}
+
+.ya h2 { margin-bottom: 0.7em; }
+.destacados {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.2em;
+}
+.destacado-sitio {
+  display: flex;
+  flex-direction: column;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  overflow: hidden;
+  color: var(--texto);
+  text-decoration: none;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+a.destacado-sitio { transition: transform 0.15s, box-shadow 0.15s; }
+a.destacado-sitio:hover {
+  color: var(--texto);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.09);
+}
+.destacado-imagenes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  aspect-ratio: 2 / 1;
+  background: var(--acento-claro);
+}
+.destacado-imagenes img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.destacado-imagenes .fondo-ondas {
+  object-fit: contain;
+  padding: 3%;
+  background: color-mix(in srgb, #3d6fb6 12%, var(--superficie));
+}
+.destacado-imagenes.iconos-atencion {
+  background: var(--fondo);
+  border-bottom: 1px solid var(--borde);
+  grid-template-columns: repeat(4, 1fr);
+  align-content: center;
+  gap: 0.6em;
+  padding: 0 1.1em;
+}
+.destacado-imagenes.iconos-atencion img { height: auto; aspect-ratio: 1; }
+.destacado-texto { padding: 1.2em 1.4em 1.4em; display: flex; flex-direction: column; flex: 1; }
+.destacado-texto h3 { margin: 0 0 0.4em; font-size: 1.5rem; }
+.destacado-texto p { margin: 0 0 1em; }
+.destacado-texto .boton { align-self: flex-start; margin-top: auto; }
+.etiqueta {
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--acento); margin: 0 0 0.3em !important;
+}
+.lista-enlaces { list-style: none; padding: 0; margin: 0 0 1.1em; }
+.lista-enlaces li + li { margin-top: 0.7em; }
+.lista-enlaces a { display: block; text-decoration: none; }
+.lista-enlaces strong { display: block; }
+.lista-enlaces span { color: var(--texto-suave); font-size: 0.95em; }
+
+.destacado-mini {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5em 1.5em;
+  margin-top: 1.2em; padding: 1em 1.4em;
+  background: var(--adultos-claro); border-left: 5px solid var(--adultos); border-radius: var(--radio);
+  color: var(--texto); text-decoration: none;
+}
+.destacado-mini:hover { color: var(--texto); }
+.destacado-mini .ir { font-weight: 700; color: var(--adultos); white-space: nowrap; }
+
+/* Fundamentos: fichas terminadas en grande, lo pendiente en una lista breve */
+.fichas-listas { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2em; }
+.imagen-friso { aspect-ratio: 2 / 1; display: grid; place-items: center; padding: 0 1.2em; background: var(--padres-claro); }
+.imagen-friso img { width: 100%; height: auto; }
+.proximamente { color: var(--texto-suave); }
+.proximamente h2 { font-size: 1.25rem; }
+.proximamente ul { padding-left: 1.2em; margin: 0; }
+.proximamente li { margin-bottom: 0.4em; }
+.referencias-grupo h3 { font-size: 1.05rem; margin-top: 1.4em; }
