@@ -25,7 +25,7 @@ Para verlo en local: `python3 -m http.server` dentro de esta carpeta y abrir htt
 |---|---|---|---|---|
 | **Página personal** | CV, apuntes, investigación, simulaciones, clases particulares | [`Ramonpooo/pagina-personal-ramon`](https://github.com/Ramonpooo/pagina-personal-ramon) | `~/Documentos/Personal/ClaudeLab/pagina-personal-ramon` | https://ramonpooo.github.io/pagina-personal-ramon/ |
 | **Latento · sitio web** | Espacio de autodescubrimiento sobre atención/TDAH, fundamentos, el programa | [`Ramonpooo/Latento`](https://github.com/Ramonpooo/Latento) | `~/Documentos/Personal/TDCCP/sitio-web` | https://ramonpooo.github.io/Latento/ |
-| **Latento · app** | App de entrenamiento autónomo (refuerzo cognitivo): Laterespiración, ejercicios… | *(aún sin repositorio en GitHub; solo git local)* | `~/Documentos/Personal/TDCCP/latento-app` | *(aún sin publicar)* |
+| **Latento · app** | App de entrenamiento autónomo (refuerzo cognitivo): Laterespiración, ejercicios… | [`Ramonpooo/Latento-app`](https://github.com/Ramonpooo/Latento-app) | `~/Documentos/Personal/TDCCP/latento-app` | *(aún sin publicar)* |
 | Latento · documentos | Manifiesto, fundamentos en LaTeX, Latendario, notas de investigación | *(no está en git)* | `~/Documentos/Personal/TDCCP/` (resto de carpetas) | — |
 
 ```
@@ -34,7 +34,7 @@ Para verlo en local: `python3 -m http.server` dentro de esta carpeta y abrir htt
                  │
      ┌───────────┴────────────────┬────────────────────────────┐
      │                            │                            │
- /pagina-personal-ramon/      /Latento/                   (futuro) /latento-app/
+ /pagina-personal-ramon/      /Latento/                   (futuro) /Latento-app/
  Página personal  ◄─────────► Sitio de Latento  ◄───────────  App de Latento
  (HTML estático)   enlaces    (HTML estático)     enlaces     (Svelte + Vite)
                    cruzados                       (por hacer)
@@ -62,11 +62,3 @@ cruzados. Nada más depende de que vivan bajo el mismo dominio.
 
 Las direcciones están escritas a mano en el HTML. Para encontrarlas todas:
 `grep -rn "ramonpooo.github.io" .` dentro de cada repositorio.
-
-### Copias antiguas en el disco (no usar)
-
-| Carpeta | Qué es |
-|---|---|
-| `~/Documentos/Personal/pagina-personal-ramon` | Clon viejo de la página personal (julio 2025, atrasado) |
-| `~/Documentos/Personal/ramonpoo.github.io` | Clon aún más viejo del mismo repo con su nombre antiguo (GitHub redirige el nombre viejo al nuevo) |
-| `~/Documentos/Personal/sitio-web-ramon` | Intento de 2025; su repo remoto `ramonpooo.github.io` ya no existe |
