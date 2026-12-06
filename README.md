@@ -10,6 +10,7 @@ https://ramonpooo.github.io/Latento/
 - `adultos.html`, `padres.html`, `ninos.html` – recorrido por público
 - `test-adultos.html` – cuestionario ASRS v1.1 (Parte A), orientativo
 - `historia.html` – línea del tiempo de la historia del TDAH (1775–2022)
+- `atencion.html` – ficha de las capacidades de la atención (sostenida, focalizada, alternante, dividida), con referencias
 - `fundamentos.html` – fundamento teórico y referencias
 - `proyecto.html` – el programa, el equipo y el contacto
 - `assets/style.css` – colores y tipografías en `:root` (identidad visual provisional, pendiente de Lety)

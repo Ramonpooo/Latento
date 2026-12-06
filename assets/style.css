@@ -535,3 +535,27 @@ h3 { font-size: 1.2rem; margin: 1.2em 0 0.4em; }
   .linea { padding-left: 1.4em; }
   .linea > li::before { left: calc(-1.4em - 10px); }
 }
+
+/* ---------- Ficha: capacidades de la atención ---------- */
+.ficha-atencion {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.1em;
+}
+.capacidad {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 1.4em 1.3em 1.2em;
+  text-align: center;
+  scroll-margin-top: 1em;
+}
+.capacidad:target { border-color: var(--acento); box-shadow: 0 0 0 3px var(--acento-claro); }
+.capacidad h3 { margin: 0.5em 0 0.4em; letter-spacing: 0.08em; text-transform: uppercase; font-family: var(--sans); font-size: 1.05rem; }
+.capacidad p { margin: 0 0 0.7em; }
+.capacidad .ejemplo { font-size: 0.9em; color: var(--texto-suave); font-style: italic; margin-bottom: 0; }
+.icono-atencion { width: 110px; height: 110px; color: var(--texto); }
+.icono-atencion .contorno { fill: none; stroke: currentColor; stroke-width: 1.6; }
+.icono-atencion .trazo { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icono-atencion .trazo-fino { fill: none; stroke: currentColor; stroke-width: 1.6; }
+.icono-atencion .grueso { stroke-width: 5; }
